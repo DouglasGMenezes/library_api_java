@@ -1,0 +1,14 @@
+
+-- CRIAR UMA NETWORK:
+docker network create library-network
+
+-- CONFIGURANDO POSTGRES E ESTABELECENDO CONEXAO:
+docker run -d --name librarydb -p 5434:5432 -e POSTGRES_PASSWORD=admin -e POSTGRES_USER=admin -e POSTGRES_DB=library --network library-network  postgres:16.3
+
+
+-- CONFIGURANDO PGADMIN E ESTABELECENDO CONEXAO:
+docker run -d --name pgadmin4 -p 15432:80 \
+  -e PGADMIN_DEFAULT_EMAIL=admin@admin.com \
+  -e PGADMIN_DEFAULT_PASSWORD=admin \
+ --network library-network dpage/pgadmin4:8.9
+

@@ -1,0 +1,27 @@
+
+-- CRIACAO DAS TABELAS:
+
+create table autor(
+	id uuid not null primary key,
+	nome varchar(100) not null,
+	data_nascimento date not null,
+	nacionalidade varchar(10) not null,
+	data_cadastro timestamp,
+	data_atualizacao timestamp,
+	id_usuario uuid,
+	constraint chk_nacionalidade check (nacionalidade in ('EUA', 'BR', 'UK', 'FR', 'JP', 'DE'))
+);
+
+create table livros(
+	id uuid not null primary key,
+	isbn varchar(20) not null,
+	titulo varchar(100) not null,
+	data_publicacao date not null,
+	genero varchar(20) not null,
+	preco numeric(18,2),
+	id_autor uuid not null references autor(id),
+	data_cadastro timestamp,
+    data_atualizacao timestamp,
+    id_usuario uuid,
+	constraint chk_genero check (genero in ('FICCAO', 'ROMANCE', 'FANTASIA', 'MISTERIO', 'BIOGRAFIA'))
+);
